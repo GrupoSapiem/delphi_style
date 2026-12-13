@@ -1,0 +1,25 @@
+program PastelBlueDemo;
+
+uses
+  Vcl.Forms,
+  Vcl.Themes,
+  Vcl.Styles,
+  System.SysUtils,
+  Winapi.Windows,
+  Dialogs,
+  Main in 'Main.pas' {MainForm};
+
+{$R 'Style\PastelBlue.res' 'Style\PastelBlue.rc'}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  try
+    TStyleManager.LoadFromResource(HInstance, 'PASTELBLUE', RT_RCDATA);
+  except
+    on E:Exception do
+      showme
+  end;
+  Application.CreateForm(TMainForm, MainForm);
+  Application.Run;
+end.
